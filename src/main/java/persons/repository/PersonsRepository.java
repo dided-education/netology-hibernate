@@ -13,52 +13,68 @@ import java.util.Optional;
 @Repository
 public interface PersonsRepository extends JpaRepository<Person, PersonKey> {
 
-    @Query("""
+    @Query(value = """
             SELECT
-                 p
-            FROM Person p
-            WHERE (:name IS NULL OR p.key.name = :name)
-              AND (:surname IS NULL OR p.key.surname = :surname)
-              AND (:age IS NULL OR p.key.age = :age)
-            """)
+                name,
+                surname,
+                age,
+                phone_number,
+                city_of_living
+            FROM netology_hibernate.persons
+            WHERE (CAST(:name AS varchar) IS NULL OR name = :name)
+              AND (CAST(:surname AS varchar) IS NULL OR surname = :surname)
+              AND (CAST(:age AS integer) IS NULL OR age = :age)
+            """, nativeQuery = true)
     List<Person> getPersonsInfo(
             @Param("name") String name,
             @Param("surname") String surname,
             @Param("age") Integer age
     );
 
-    @Query("""
+    @Query(value = """
             SELECT
-                p
-            FROM Person p
+                name,
+                surname,
+                age,
+                phone_number,
+                city_of_living
+            FROM netology_hibernate.persons
             WHERE
-                p.cityOfLiving = :city
-            """)
+                city_of_living = :city
+            """, nativeQuery = true)
     List<Person> getPersonsByCity(
             @Param("city") String city
     );
 
-    @Query("""
+    @Query(value = """
             SELECT
-                p
-            FROM Person p
+                name,
+                surname,
+                age,
+                phone_number,
+                city_of_living
+            FROM netology_hibernate.persons
             WHERE
-                p.key.age < :age
+                age < :age
             ORDER BY
-                p.key.age ASC
-            """)
+                age ASC
+            """, nativeQuery = true)
     List<Person> getPersonsByAgeLessThan(
             @Param("age") int age
     );
 
-    @Query("""
+    @Query(value = """
             SELECT
-                p
-            FROM Person p
+                name,
+                surname,
+                age,
+                phone_number,
+                city_of_living
+            FROM netology_hibernate.persons
             WHERE
-                p.key.name = :name
-                AND p.key.surname = :surname
-            """)
+                name = :name
+                AND surname = :surname
+            """, nativeQuery = true)
     Optional<Person> getPersonByNameAndSurname(
             @Param("name") String name,
             @Param("surname") String surname
