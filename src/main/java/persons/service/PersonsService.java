@@ -6,6 +6,7 @@ import persons.entity.Person;
 import persons.repository.PersonsRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PersonsService {
@@ -21,5 +22,17 @@ public class PersonsService {
 
     public List<Person> getPersonsByCity(String city) {
         return repository.getPersonsByCity(city);
+    }
+
+    public List<Person> getPersonsInfo(String name, String surname, int age) {
+        return repository.getPersonsInfo(name, surname, age);
+    }
+
+    public List<Person> getPersonsByAgeLessThan(int age) {
+        return repository.getPersonsByAgeLessThan(age);
+    }
+
+    public Optional<Person> getPersonByNameAndSurname(String name, String surname) {
+        return repository.getPersonByNameAndSurname(name, surname);
     }
 }
