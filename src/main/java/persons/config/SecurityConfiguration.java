@@ -3,6 +3,7 @@ package persons.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -12,6 +13,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
+@EnableMethodSecurity(securedEnabled = true, jsr250Enabled = true, prePostEnabled = true)
 public class SecurityConfiguration {
 
     @Bean
@@ -21,19 +23,23 @@ public class SecurityConfiguration {
 
     @Bean
     InMemoryUserDetailsManager userDetailsManager(PasswordEncoder passwordEncoder) {
+        UserDetails pasha = User.withUsername("Pasha")
+                .password(passwordEncoder.encode("pasha"))
+                .roles("READ")
+                .build();
         UserDetails sasha = User.withUsername("Sasha")
                 .password(passwordEncoder.encode("sasha"))
-                .authorities("write")
+                .roles("WRITE")
                 .build();
         UserDetails gosha = User.withUsername("Gosha")
                 .password(passwordEncoder.encode("gosha"))
-                .authorities("read", "write")
+                .roles("READ", "WRITE")
                 .build();
-        UserDetails pasha = User.withUsername("Pasha")
-                .password(passwordEncoder.encode("pasha"))
-                .authorities("read")
+        UserDetails olga = User.withUsername("Olga")
+                .password(passwordEncoder.encode("olga"))
+                .roles("DELETE")
                 .build();
-        return new InMemoryUserDetailsManager(gosha, pasha, sasha);
+        return new InMemoryUserDetailsManager(pasha, sasha, gosha, olga);
     }
 
     @Bean
