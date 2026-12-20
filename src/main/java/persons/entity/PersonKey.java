@@ -1,12 +1,13 @@
 package persons.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
+import javax.persistence.Column;
+import javax.persistence.Embeddable;
 
+import java.io.Serializable;
 import java.util.Objects;
 
 @Embeddable
-public class PersonKey {
+public class PersonKey implements Serializable {
 
     @Column(name = "name", nullable = false)
     private String name;
