@@ -28,7 +28,7 @@ public class PersonsController {
     public List<Person> getPersonsInfo(
             @RequestParam(value = "name", required = false) String name,
             @RequestParam(value = "surname", required = false) String surname,
-            @RequestParam(value = "age", required = false) int age
+            @RequestParam(value = "age", required = false) Integer age
     ) {
         return service.getPersonsInfo(name, surname, age);
     }

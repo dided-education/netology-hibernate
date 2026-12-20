@@ -24,7 +24,7 @@ public class PersonsService {
         return repository.getPersonsByCity(city);
     }
 
-    public List<Person> getPersonsInfo(String name, String surname, int age) {
+    public List<Person> getPersonsInfo(String name, String surname, Integer age) {
         return repository.getPersonsInfo(name, surname, age);
     }
 
