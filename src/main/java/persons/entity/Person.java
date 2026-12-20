@@ -5,17 +5,18 @@ import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
+import java.io.Serializable;
 import java.util.Objects;
 
 @Entity
-@Table(name = "persons")
-public class Person {
+@Table(name = "persons", schema = "netology_hibernate")
+public class Person implements Serializable {
 
     @EmbeddedId
     private PersonKey key;
 
     @Column(name = "phone_number")
-    private long phoneNumber;
+    private Long phoneNumber;
 
     @Column(name = "city_of_living")
     private String cityOfLiving;
@@ -36,7 +37,7 @@ public class Person {
         this.key = key;
     }
 
-    public long getPhoneNumber() {
+    public Long getPhoneNumber() {
         return phoneNumber;
     }
 

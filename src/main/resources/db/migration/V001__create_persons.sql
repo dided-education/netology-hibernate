@@ -1,6 +1,6 @@
-CREATE SCHEMA IF NOT EXISTS netology;
+CREATE SCHEMA IF NOT EXISTS netology_hibernate;
 
-CREATE TABLE IF NOT EXISTS netology.persons
+CREATE TABLE IF NOT EXISTS netology_hibernate.persons
 (
     name           VARCHAR(30) NOT NULL,
     surname        VARCHAR(30) NOT NULL,

@@ -2,7 +2,6 @@ package persons.repository;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Repository;
 import persons.entity.Person;
 
@@ -17,10 +16,10 @@ public class PersonsRepository {
     public List<Person> getPersonsByCity(String city) {
         String jpql = """
                 SELECT 
-                    Person
-                FROM Person
+                    p
+                FROM Person p
                 WHERE
-                    Person.cityOfLiving = :city
+                    p.cityOfLiving = :city
                 """;
 
         return entityManager.createQuery(jpql, Person.class)
